@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "errand_run",
+      "front_man": "errand_planner",
+      "aliases": [
+        "errand_run",
+        "errand_planner"
+      ],
+      "url": "errand_run"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

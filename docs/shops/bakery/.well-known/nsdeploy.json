@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "corner_bakery",
+      "front_man": "bakery_assistant",
+      "aliases": [
+        "corner_bakery",
+        "bakery_assistant"
+      ],
+      "url": "corner_bakery"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

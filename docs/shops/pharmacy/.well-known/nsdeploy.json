@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbor_pharmacy",
+      "front_man": "pharmacy_assistant",
+      "aliases": [
+        "harbor_pharmacy",
+        "pharmacy_assistant"
+      ],
+      "url": "harbor_pharmacy"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

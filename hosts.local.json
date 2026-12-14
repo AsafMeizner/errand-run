@@ -1,0 +1,1 @@
+{"hub":"http://localhost:8090","peers":{"bakery":"http://127.0.0.1:8091","pharmacy":"http://127.0.0.1:8092","cobbler":"http://127.0.0.1:8093","post":"http://127.0.0.1:8094"}}

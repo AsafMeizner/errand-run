@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errand Run: plan a morning of errands from the shops' own hours</title>
+<meta name="description" content="Pick your errands. Errand Run reads each shop's own agentic site and works out the order that gets the most done before they close.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5" fill="currentColor"/><circle cx="19" cy="5" r="2.5" fill="currentColor"/><path d="M5 16.5C5 9 12 13 12 8c0-2 1-3 4-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Errand Run</span>
+    <nav aria-label="Sections"><a href="#plan-section">Plan</a><a href="#assistant">Ask the assistant</a><a href="#how">How it works</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">An open agentic website</p>
+    <h1>Fit the whole list in before the shops close.</h1>
+    <p class="lede">Each shop publishes its own hours and pickup deadline on its own agentic site. Errand Run reads them directly, then an exact solver picks the order that gets the most done and tells you why anything is left out.</p>
+  </section>
+
+  <section id="plan-section" class="wrap grid" aria-labelledby="plan-h">
+    <form class="card" id="form" onsubmit="return false" aria-describedby="demo-note">
+      <h2 id="plan-h">Your errands</h2>
+      <div id="errands" class="errands"></div>
+      <div class="row">
+        <label>Leave at<input id="start-time" type="time" value="09:00" required></label>
+        <label>From<select id="start-place"></select></label>
+      </div>
+      <button id="go" class="primary" type="submit">Plan my run</button>
+      <button id="tricky" class="linkish" type="button">Try a tight morning: all four, leaving 12:00</button>
+      <p id="form-error" class="error" role="alert"></p>
+      <p id="demo-note" class="note">The four shops are demo sites we built, with made-up hours. Walking times use straight-line distance on the map coordinates.</p>
+    </form>
+    <div class="card result" id="plan" aria-live="polite"></div>
+  </section>
+
+  <section id="how" class="wrap how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol>
+      <li><strong>Each shop is its own site.</strong> Its hours and pickup deadline live in a read action on its own origin, shared through the spec's action bridge.</li>
+      <li><strong>This page reads them live.</strong> No copy is stored here, and a language model never relays the numbers.</li>
+      <li><strong>An exact solver picks the order</strong>, trying every ordering with opening times and pickup deadlines.</li>
+      <li><strong>The assistant below</strong> runs in your browser on your own key and drives the same actions. It can also ask each shop's assistant a question, after you agree.</li>
+    </ol>
+  </section>
+
+  <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Errand Run</h2>
+    <p>Say what you need to do and when you can leave. The assistant plans with the same exact solver and can ask a shop's own assistant about it.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. The planner above works without any key.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The planner above still works.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot"><p>Errand Run, an entry in the Open Agentic Web Challenge. Source and spec: <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>. The shops are demos.</p></footer>
+</body>
+</html>

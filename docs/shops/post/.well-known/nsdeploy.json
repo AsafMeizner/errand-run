@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bay_post_counter",
+      "front_man": "post_assistant",
+      "aliases": [
+        "bay_post_counter",
+        "post_assistant"
+      ],
+      "url": "bay_post_counter"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

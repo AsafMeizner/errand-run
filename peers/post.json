@@ -1,0 +1,1 @@
+{"id":"post","network":"bay_post_counter","front":"post_assistant","name":"Bay Post Counter (demo peer)","errand":"Send a parcel","lat":32.8150,"lon":34.9860,"open":"08:00","close":"13:00","pickupDeadline":"12:30","service":12,"holdsPerHour":10,"items":[{"id":"parcel","name":"Parcel dropoff","price":"$0"}]}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "stitch_cobbler",
+      "front_man": "cobbler_assistant",
+      "aliases": [
+        "stitch_cobbler",
+        "cobbler_assistant"
+      ],
+      "url": "stitch_cobbler"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

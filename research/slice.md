@@ -1,0 +1,6 @@
+# Vertical slice result (2026-12-07), working code, no LLM involved
+- tools/make_peer.mjs builds an agentic website from peers/<id>.json using the spec's runtime: network HOCON -> .network.json (build_network.mjs passes with 0 errors), agent-manifest.json, bridge/action-bridge.html, bridge-actions.js sharing read action get_shop_state (callerOrigins "*": public facts only).
+- 4 demo peers (bakery, pharmacy, cobbler, post counter; synthetic hours, labelled demo) served on 4 separate origins (127.0.0.1:8091..8094); the hub on a fifth origin (localhost:8090).
+- Hub page (out/hub/app.js) imports the runtime's own ActionBridgeClient, opens each peer's hidden bridge frame, executes get_shop_state across origins, feeds the STRUCTURED results (open/close/pickup deadline minutes, coordinates) straight into planner.mjs. No model transcribes numbers; no key needed.
+- Headless Chromium run (tools/slice_test.py) with all 4 peers, start 09:00: order pharmacy 09:05 -> post 09:22 -> bakery 09:43 -> cobbler 09:54 (waits 6 min for 10:00 opening), nothing dropped. With one peer: bakery arrival 09:04.
+- Not yet built: errand UI with ui-kit, LLM chat network on the hub with the 4 peers as linked tools (consent cards), hold/booking write action, hosting, video.

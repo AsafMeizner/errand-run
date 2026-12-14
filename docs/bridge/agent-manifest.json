@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "errand_run"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

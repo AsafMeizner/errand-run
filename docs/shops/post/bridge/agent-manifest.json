@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "bay_post_counter"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
