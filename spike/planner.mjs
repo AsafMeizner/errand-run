@@ -17,9 +17,9 @@ export function plan(start,stops,t0,{home=true}={}){
   for(let j=0;j<n;j++){if(m>>j&1)continue;const a=f+T(l,j);if(!fits(j,a))continue;
    const nm=m|1<<j,v=Math.max(a,stops[j].open)+stops[j].service;
    if(v<fin[nm*n+j]){fin[nm*n+j]=v;par[nm*n+j]=l;}}}
- let bm=0,bl=-1,bf=INF,bc=0;
+ let bm=0,bl=-1,bf=INF,bh=INF,bc=0;
  for(let m=1;m<N;m++){let c=0;for(let x=m;x;x&=x-1)c++;
-  for(let l=0;l<n;l++){const f=fin[m*n+l];if(f<INF&&(c>bc||(c===bc&&f<bf))){bc=c;bm=m;bl=l;bf=f;}}}
+  for(let l=0;l<n;l++){const f=fin[m*n+l];if(f>=INF)continue;const h=f+travel(stops[l],start);if(c>bc||(c===bc&&h<bh)){bc=c;bm=m;bl=l;bf=f;bh=h;}}}
  const idx=[];let m=bm,l=bl;while(l>=0){idx.unshift(l);const p=par[m*n+l];m^=1<<l;l=p;}
  // timeline with arrival, wait, start, depart
  let t=t0,pos=start;const timeline=idx.map(i=>{const s=stops[i];const arrive=t+travel(pos,s);
@@ -36,7 +36,7 @@ export function plan(start,stops,t0,{home=true}={}){
  const homeAt=timeline.length?t+travel(pos,start):t0;
  return{order:timeline.map(x=>x.id),timeline,finish:bf<INF?bf:t0,home:homeAt,complete:dropped.length===0,dropped};
 }
-export const fmt=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.round(m%60)).padStart(2,'0')}`;
+export const fmt=x=>{const m=Math.round(x);return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;};
 
 // Baseline a person might follow: visit stops in the given order, skipping any that no longer fit.
 export function followOrder(start,stops,t0,order){

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "petal_florist",
+      "front_man": "florist_assistant",
+      "aliases": [
+        "petal_florist",
+        "florist_assistant"
+      ],
+      "url": "petal_florist"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

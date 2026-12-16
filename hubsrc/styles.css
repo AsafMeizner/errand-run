@@ -68,3 +68,9 @@ a{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .linkish{background:none;border:0;color:var(--accent);text-decoration:underline;padding:10px 0 0;font-size:14px;width:100%;text-align:left}
 .vs{margin:10px 0 0;font-size:15px;font-weight:600}
+.add{margin:0 0 16px;font-size:14px}.add summary{cursor:pointer;color:var(--accent)}.add label{margin-top:10px}.add input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%}.add .secondary{margin-top:10px;padding:8px 14px}
+
+.osm-results{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.osm-results li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(0,0,0,.08)}
+.osm-results li>span{display:grid;gap:2px;min-width:0}
+.osm-results button{flex:none;width:auto}

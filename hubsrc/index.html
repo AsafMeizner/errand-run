@@ -29,6 +29,38 @@
     <form class="card" id="form" onsubmit="return false" aria-describedby="demo-note">
       <h2 id="plan-h">Your errands</h2>
       <div id="errands" class="errands"></div>
+      <details class="add">
+        <summary>Add a shop by its web address</summary>
+        <label>Address of the shop's agentic site<input id="shop-url" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+        <button id="add-shop" type="button" class="secondary">Add shop</button>
+        <p id="add-status" role="status" class="note"></p>
+        <p class="note">Try the florist, which is not on the list: <code>./shops/florist</code>. Any site that shares a <code>get_shop_state</code> read through its action bridge can join; <a href="https://github.com/AsafMeizner/errand-run#publish-your-shop">how to publish one</a>.</p>
+      </details>
+      <details class="add" id="osm">
+        <summary>Find real places near you</summary>
+        <label>You start from<input id="osm-from" placeholder="51.5246, -0.1340"></label>
+        <button id="osm-locate" type="button" class="secondary">Use my location</button>
+        <label>Looking for<select id="osm-kind">
+          <option value="pharmacy">Pharmacy</option><option value="bakery">Bakery</option><option value="supermarket">Supermarket</option><option value="post">Post office</option><option value="bank">Bank</option><option value="library">Library</option><option value="laundry">Laundry or dry cleaner</option>
+        </select></label>
+        <label>On<select id="osm-day"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option><option value="7">A public holiday</option></select></label>
+        <button id="osm-search" type="button" class="secondary">Search OpenStreetMap</button>
+        <p id="osm-status" role="status" class="note"></p>
+        <ul id="osm-results" class="osm-results"></ul>
+        <p class="note">Searching sends your start point to a public Overpass server. Hours are what volunteers recorded on <a href="https://www.openstreetmap.org/copyright">OpenStreetMap (ODbL)</a> and can be wrong or out of date: check the place before you go. Places with no hours, or hours this page cannot read with certainty, are not offered. This page does not know your calendar: on a public holiday choose "A public holiday", and only places that recorded holiday hours are offered. Set "Leave at" first.</p>
+      </details>
+      <details class="add">
+        <summary>Add your own errand (a real place)</summary>
+        <label>What<input id="own-name" maxlength="60" placeholder="Return a library book"></label>
+        <label>Opens<input id="own-open" type="time" value="09:00"></label>
+        <label>Closes<input id="own-close" type="time" value="17:00"></label>
+        <label>Minutes there<input id="own-min" type="number" min="1" max="240" value="10"></label>
+        <label>Where (copy from a map app)<input id="own-where" placeholder="32.8190, 34.9900"></label>
+        <label>You start from (needed once)<input id="own-from" placeholder="32.8184, 34.9885"></label>
+        <button id="add-own" type="button" class="secondary">Add errand</button>
+        <p id="own-status" role="status" class="note"></p>
+        <p class="note">Stays in this tab. If your start is far from the demo area, the demo shops are unticked.</p>
+      </details>
       <div class="row">
         <label>Leave at<input id="start-time" type="time" value="09:00" required></label>
         <label>From<select id="start-place"></select></label>

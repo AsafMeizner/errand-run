@@ -12,6 +12,7 @@ fs.copyFileSync(ROOT+'/spike/planner.mjs',out+'/planner.mjs');
 const w=(f,s)=>fs.writeFileSync(path.join(out,f),s);
 const STARTS=[{id:"home_north",name:"Home (north side)",lat:32.8184,lon:34.9885},{id:"home_south",name:"Home (south side)",lat:32.8152,lon:34.9890},{id:"office",name:"Office (east side)",lat:32.8190,lon:34.9930}];
 w('peers.js',`export const PEERS=${JSON.stringify(ids.map(i=>({id:i,name:cfg[i].name,base:H.peers[i],network:cfg[i].network})))};\nexport const STARTS=${JSON.stringify(STARTS)};\n`);
+fs.copyFileSync(ROOT+'/hubsrc/osm.mjs',out+'/osm.mjs');
 w('favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#1f3fbf"/><circle cx="6" cy="18" r="2.2" fill="#fff"/><circle cx="18" cy="6" r="2.2" fill="#fff"/><path d="M6 15.8C6 9 12 13 12 8.5c0-2 1-3 4-3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>');
 w('links.json',JSON.stringify({version:1,networks:{errand_run:{}}},null,2));
 // assistant mount from the skill's template, with the page's confirm hook and our dialog text

@@ -24,7 +24,7 @@ class SiteActions {
       inputSchema: {
         type: "object",
         properties: {
-          stops: { type: "array", minItems: 1, maxItems: 10, items: { type: "string", enum: PEERS.map(p => p.id) }, description: "Shop ids from get_errand_state, each once." },
+          stops: { type: "array", minItems: 1, maxItems: 10, items: { type: "string", maxLength: 40 }, description: "Shop ids from get_errand_state, each once." },
           startTime: { type: "string", description: "When the visitor leaves, HH:MM 24-hour, such as 09:30." },
           startPlace: { type: "string", enum: STARTS.map(s => s.id), description: "Start place id from get_errand_state. Leave out for the first." },
         },

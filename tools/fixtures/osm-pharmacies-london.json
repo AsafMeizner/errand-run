@@ -1,0 +1,11 @@
+{"_source":"Overpass, amenity=pharmacy within 700 m of 51.5246,-0.1340, fetched 2026-12-16. Data (c) OpenStreetMap contributors, ODbL.","elements":[
+{"type":"node","id":3357569168,"lat":51.5295127,"lon":-0.1329262,"tags":{"name":"Evergreen Pharmacy","opening_hours":"Mo-Fr 09:00-07:00, Sa 09:00-13:00; Su off"}},
+{"type":"node","id":5017011703,"lat":51.5292178,"lon":-0.1294040,"tags":{"name":"Baban Pharmacy"}},
+{"type":"node","id":13377710149,"lat":51.5281125,"lon":-0.1325707,"tags":{"name":"Well Pharmacy"}},
+{"type":"way","id":116933217,"center":{"lat":51.5266338,"lon":-0.1384033},"tags":{"name":"Green Light Pharmacy"}},
+{"type":"way","id":287931042,"center":{"lat":51.5243053,"lon":-0.1379479},"tags":{"name":"Grafton Pharmacy","opening_hours":"Mo-Fr 08:00-19:00; Sa 09:00-14:00"}},
+{"type":"way","id":291643499,"center":{"lat":51.5244272,"lon":-0.1244416},"tags":{"name":"Boots","opening_hours":"Mo-Fr 08:30-18:30; Sa 09:00-17:00; Su 11:00-17:00"}},
+{"type":"way","id":292236614,"center":{"lat":51.5269176,"lon":-0.1245452},"tags":{"name":"John Walker Chemist"}},
+{"type":"way","id":294646433,"center":{"lat":51.5202150,"lon":-0.1335209},"tags":{"name":"Boots","opening_hours":"Mo-Fr 08:00-19:30; Sa 09:00-18:00; Su 11:00-18:00"}},
+{"type":"way","id":294873222,"center":{"lat":51.5237410,"lon":-0.1375748},"tags":{"name":"Boots","opening_hours":"Mo-Fr 07:30-20:00; Sa 09:30-18:00; Su 11:00-17:00"}},
+{"type":"way","id":1351563631,"center":{"lat":51.5187979,"lon":-0.1364999},"tags":{"name":"My London Pharmacy"}}]}

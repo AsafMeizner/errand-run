@@ -1,0 +1,84 @@
+# Test outputs, 2026-12-15
+
+## node --test spike/planner.test.mjs
+12 stops ms 14.9
+✔ matches brute force on random windows (20.908055ms)
+✔ service finishing after close is infeasible (0.250641ms)
+✔ pickup deadline earlier than closing is respected and named (0.146085ms)
+✔ waiting reported (0.110441ms)
+✔ conflict reason when feasible alone (0.129716ms)
+✔ empty and cap (0.199351ms)
+✔ return leg included and baseline can lose stops the solver keeps (0.591936ms)
+✔ tight morning on the demo shops: list order gets 3 of 4, solver 4 of 4 (0.557022ms)
+✔ 12 stops solve quickly (15.691348ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+ℹ duration_ms 98.466598
+
+## python3 tools/add_shop_check.py (hub on http://localhost:8090, shops on http://127.0.0.1:8091-8095: different origins)
+http://example.com/x -> The address must start with https://.
+http://127.0.0.1:8095/ -> Added and ticked. Press Plan my run.
+All 5 errands fit |  | Leave Home (north side) at 12:00, back home by 13:16. Walking. |  | Going down your list in order would get 4 of 5 done. This order gets 5. |  | Corner Bakery | Harbor Pharmacy | Stitch Cobbler | Bay Post Counter | Petal Florist | 06 | 09 | 12 | 15 | 18 | 21 | 12:07 | Bay Post Counter | Send a parcel. Leave 12:19. | 12:28 | Harbor Pharmacy | Collect a prescription. Leave 12:36. | 12:43 | Petal Florist | Collect a bouquet. Leave 12:50. | 12:54 | Stitch Cobbler | Collect repaired shoes. Leave 13:00. | 13:07 | Corner Bakery | Pick up a bread order. Leave 13:12. | Save this plan
+page errors: []
+
+## Live chat, https://asafmeizner.github.io/errand-run/, gemini-3.1-flash-lite, tools/chat_check.py (transcript, trimmed)
+> I need the bakery, pharmacy, cobbler and post counter. I leave at 12:00. What order, and what gets left out?
+All four errands fit into your route starting from Home (north side) at 12:00—none are left out.
+Bay Post Counter 12:07-12:19, Harbor Pharmacy 12:28-12:36, Corner Bakery 12:45-12:50, Stitch Cobbler 12:56-13:02. Back home: 13:09.
+> Ask the Corner Bakery's own assistant what items it sells and their prices.   (separate session)
+According to Corner Bakery (demo peer), the items they sell and their prices are: Sourdough loaf $6.50, Six rolls $4.00.
+(Note: The shops are demo sites with synthetic details created for this project.)
+
+## python3 tools/own_check.py (own errands, no agentic site)
+Return a library book -> Added and ticked. Press Plan my run.
+Collect glasses -> Added and ticked. Press Plan my run.
+All 2 errands fit |  | Leave your start at 10:00, back home by 10:37. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Return a library book | Collect glasses | 06 | 09 | 12 | 15 | 18 | 21 | 10:07 | Collect glasses | Collect glasses. Leave 10:17. | 10:23 | Return a library book | Return a library book. Leave 10:33. | Save this plan
+page errors: []
+
+== Real places (2026-12-16): node --test tools/osm_test.mjs; python3 tools/osm_check.py
+✔ weekday ranges, Saturday, Sunday off (1.697033ms)
+✔ split day, later rule overrides, 24/7, wrapped days (0.207556ms)
+✔ refuses what it does not understand (0.144686ms)
+✔ real London pharmacies, Saturday 15:00 (0.336605ms)
+✔ split day picks the window still ahead (0.136545ms)
+✔ search falls back, then fails with a readable message (0.604045ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.981724
+desktop | 3 open after you leave, nearest first. Not offered: 5 with no hours recorded, 1 with hours this page cannot read safely, 1 closed by then.
+desktop | All 2 errands fit |  | Leave your start at 15:00, back home by 15:40. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Boots | Boots | 06 | 09 | 12 | 15 | 18 | 21 | 15:08 | Boots | Boots. Leave 15:18. | 15:26 | Boots | Boots. Leave 15:36. | Save this plan
+desktop | sideways overflow: 0
+phone | 3 open after you leave, nearest first. Not offered: 5 with no hours recorded, 1 with hours this page cannot read safely, 1 closed by then.
+phone | All 2 errands fit |  | Leave your start at 15:00, back home by 15:40. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Boots | Boots | 06 | 09 | 12 | 15 | 18 | 21 | 15:08 | Boots | Boots. Leave 15:18. | 15:26 | Boots | Boots. Leave 15:36. | Save this plan
+phone | sideways overflow: 0
+
+== Real places, with public holidays and a real dropped stop (2026-12-16)
+✔ weekday ranges, Saturday, Sunday off (1.597055ms)
+✔ split day, later rule overrides, 24/7, wrapped days (0.215329ms)
+✔ refuses what it does not understand (0.151772ms)
+✔ real London pharmacies, Saturday 15:00 (0.35697ms)
+✔ split day picks the window still ahead (0.1557ms)
+✔ search falls back, then fails with a readable message (0.615466ms)
+✔ a public holiday is planned only from an explicit PH rule (0.208298ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.080758
+desktop | 3 open after you leave, nearest first. Not offered: 5 with no hours recorded, 1 with hours this page cannot read safely, 1 closed by then.
+desktop | All 2 errands fit |  | Leave your start at 15:00, back home by 15:40. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 15:08 | Boots (8 min away) | Boots (8 min away). Leave 15:18. | 15:26 | Boots (4 min away) | Boots (4 min away). Leave 15:36. | Save this plan
+desktop | 16:40 | 2 of 3 errands fit |  | Leave your start at 16:40, back home by 17:20. Walking. |  | Going down your list in order also gets 2 of 3 done, and this order gets you home soonest. |  | Boots (11 min away) | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 16:48 | Boots (8 min away) | Boots (8 min away). Leave 16:58. | 17:06 | Boots (4 min away) | Boots (4 min away). Leave 17:16. | Left out, and why | Boots (11 min away): even going there first you finish 17:01, after it closes at 17:00 | Save this plan
+desktop | sideways overflow: 0
+phone | 3 open after you leave, nearest first. Not offered: 5 with no hours recorded, 1 with hours this page cannot read safely, 1 closed by then.
+phone | All 2 errands fit |  | Leave your start at 15:00, back home by 15:40. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 15:08 | Boots (8 min away) | Boots (8 min away). Leave 15:18. | 15:26 | Boots (4 min away) | Boots (4 min away). Leave 15:36. | Save this plan
+phone | 16:40 | 2 of 3 errands fit |  | Leave your start at 16:40, back home by 17:20. Walking. |  | Going down your list in order also gets 2 of 3 done, and this order gets you home soonest. |  | Boots (11 min away) | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 16:48 | Boots (8 min away) | Boots (8 min away). Leave 16:58. | 17:06 | Boots (4 min away) | Boots (4 min away). Leave 17:16. | Left out, and why | Boots (11 min away): even going there first you finish 17:01, after it closes at 17:00 | Save this plan
+phone | sideways overflow: 0
