@@ -39,13 +39,24 @@ export function usable(elements,weekday,t0){
   if(!w){skipped.closed++;continue;}
   places.push({name:t.name,lat,lon,open:w[0],close:Math.min(w[1],1439),raw:t.opening_hours,url:`https://www.openstreetmap.org/${e.type}/${e.id}`});}
  return{places,skipped};}
-const HOSTS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+const PHRASE={pharmacy:'pharmacy',bakery:'bakery',supermarket:'supermarket',post:'post office',bank:'bank',library:'library',laundry:'laundry'};
+/** Second source for when Overpass is busy: OpenStreetMap's Nominatim search, which returns the same opening_hours tag. One request per click. */
+export async function nominatim(kind,lat,lon,fetcher=fetch,radius=900){
+ const a=radius/111320,o=a/Math.max(Math.cos(lat*Math.PI/180),0.05);
+ const p=new URLSearchParams({q:`[${PHRASE[kind]}]`,format:'jsonv2',extratags:'1',bounded:'1',limit:'40',viewbox:[lon-o,lat+a,lon+o,lat-a].map(x=>x.toFixed(5)).join(',')});
+ const r=await fetcher('https://nominatim.openstreetmap.org/search?'+p,{signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ const j=await r.json();
+ if(!Array.isArray(j))throw new Error('unexpected answer');
+ return j.map(x=>({type:x.osm_type,id:x.osm_id,lat:parseFloat(x.lat),lon:parseFloat(x.lon),tags:{name:x.name,opening_hours:x.extratags?.opening_hours}}));}
+const HOSTS=['https://overpass-api.de/api/interpreter'];
 export async function search(kind,lat,lon,fetcher=fetch){
  let last;
  for(const h of HOSTS){try{
-  const r=await fetcher(h,{method:'POST',body:new URLSearchParams({data:query(kind,lat,lon)}),signal:AbortSignal.timeout(20000)});
+  const r=await fetcher(h,{method:'POST',body:new URLSearchParams({data:query(kind,lat,lon)}),signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw new Error('HTTP '+r.status);
   const j=await r.json();
   if(!Array.isArray(j.elements)||j.remark)throw new Error(j.remark||'no elements');
   return j.elements;}catch(e){last=e;}}
+ try{return await nominatim(kind,lat,lon,fetcher);}catch(e){last=e;}
  throw new Error('OpenStreetMap search did not answer ('+last.message+'). Try again, or add the place by hand below.');}

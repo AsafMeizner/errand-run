@@ -14,5 +14,9 @@ Problem evidence (chained errands exist; not measured demand for this tool): htt
 11. The solver breaks ties by earliest return home (tested against brute force); the list-order comparison can therefore not get home sooner with the same number of errands.
 
 ## Real places (added 2026-12-16)
-- "Find real places near you" plans named OpenStreetMap places from their recorded opening_hours. Code: hubsrc/osm.mjs, hubsrc/script.js (wireOsm). Proof: tools/osm_test.mjs (6 tests on a strict parser and a recorded real response), tools/osm_check.py (browser run, desktop and phone, Overpass answered from the recorded response).
-- Not claimed: that OSM hours are correct, that coverage is good, or that the parser reads all of the opening_hours syntax (it refuses what it does not understand). The browser check replays recorded data; it is not a live Overpass call.
+- "Find real places near you" plans named OpenStreetMap places from their recorded opening_hours. Code: hubsrc/osm.mjs, hubsrc/script.js (wireOsm). Proof: tools/osm_test.mjs (8 tests on a strict parser, the fallback and a recorded real response), tools/osm_check.py (browser run, desktop and phone, Overpass answered from the recorded response).
+- Not claimed: that OSM hours are correct, that coverage is good, or that the parser reads all of the opening_hours syntax (it refuses what it does not understand). The browser check replays recorded data. One live run (2026-12-16) is logged in docs/test-output.txt: Overpass timed out and the Nominatim fallback returned real places; public servers can fail.
+
+## Claim your shop (added 2026-12-16)
+- A visitor can download a static site for a found OpenStreetMap place that Errand Run reads through the spec's action bridge. Code: hubsrc/claim.mjs. Proof: tools/claim_check.py (Chromium, two origins, includes a re-read after editing the data file), output in docs/test-output.txt.
+- Not claimed: that any real shop uses it, that ownership is verified, or that the generated site has a chat assistant.

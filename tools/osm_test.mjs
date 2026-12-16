@@ -15,10 +15,15 @@ test('real London pharmacies, Saturday 15:00',()=>{const r=usable(data,5,900);
 test('split day picks the window still ahead',()=>{const r=usable([{type:'node',id:1,lat:1,lon:1,tags:{name:'x',opening_hours:'Mo 08:00-13:00,16:00-19:00'}}],0,840);
  assert.equal(r.places[0].open,960);});
 test('search falls back, then fails with a readable message',async()=>{let n=0;
- assert.deepEqual(await search('pharmacy',1,1,async()=>++n===1?{ok:false,status:504}:{ok:true,json:async()=>({elements:[]})}),[]);
+ assert.deepEqual(await search('pharmacy',1,1,async()=>++n===1?{ok:false,status:504}:{ok:true,json:async()=>[]}),[]);
  await assert.rejects(search('pharmacy',1,1,async()=>({ok:false,status:504})),/did not answer/);});
 test('a public holiday is planned only from an explicit PH rule',()=>{
  assert.deepEqual(hoursFor('Mo-Sa 09:00-18:00; PH off',7),[]);
  assert.deepEqual(hoursFor('Mo-Sa 09:00-18:00; Su,PH 11:00-15:00',7),[[660,900]]);
  assert.equal(hoursFor('Mo-Sa 09:00-18:00',7),null);assert.equal(hoursFor('24/7',7),null);
  assert.equal(usable(data,7,600).places.length,0);});
+test('when Overpass is busy, Nominatim answers with the same hours',async()=>{const seen=[];
+ const els=await search('pharmacy',51.5246,-0.134,async u=>{seen.push(new URL(u).host);
+  return u.includes('overpass')?{ok:false,status:502}:{ok:true,json:async()=>[{osm_type:'way',osm_id:287931042,lat:'51.5243054',lon:'-0.1379480',name:'Grafton Pharmacy',extratags:{opening_hours:'Mo-Fr 08:00-19:00; Sa 09:00-14:00'}},{osm_type:'node',osm_id:2,lat:'51.5',lon:'-0.13',name:'No hours',extratags:null}]};});
+ assert.deepEqual(seen,['overpass-api.de','nominatim.openstreetmap.org']);
+ const r=usable(els,5,600);assert.equal(r.places[0].close,840);assert.equal(r.skipped.noHours,1);});

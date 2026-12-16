@@ -82,3 +82,68 @@ phone | 3 open after you leave, nearest first. Not offered: 5 with no hours reco
 phone | All 2 errands fit |  | Leave your start at 15:00, back home by 15:40. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 15:08 | Boots (8 min away) | Boots (8 min away). Leave 15:18. | 15:26 | Boots (4 min away) | Boots (4 min away). Leave 15:36. | Save this plan
 phone | 16:40 | 2 of 3 errands fit |  | Leave your start at 16:40, back home by 17:20. Walking. |  | Going down your list in order also gets 2 of 3 done, and this order gets you home soonest. |  | Boots (11 min away) | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 16:48 | Boots (8 min away) | Boots (8 min away). Leave 16:58. | 17:06 | Boots (4 min away) | Boots (4 min away). Leave 17:16. | Left out, and why | Boots (11 min away): even going there first you finish 17:01, after it closes at 17:00 | Save this plan
 phone | sideways overflow: 0
+
+== Real places, with Nominatim fallback when Overpass is busy (2026-12-16)
+✔ weekday ranges, Saturday, Sunday off (1.606119ms)
+✔ split day, later rule overrides, 24/7, wrapped days (0.207617ms)
+✔ refuses what it does not understand (0.146573ms)
+✔ real London pharmacies, Saturday 15:00 (0.319686ms)
+✔ split day picks the window still ahead (0.148849ms)
+✔ search falls back, then fails with a readable message (0.760683ms)
+✔ a public holiday is planned only from an explicit PH rule (0.218278ms)
+✔ when Overpass is busy, Nominatim answers with the same hours (0.355181ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.320205
+desktop | 3 open after you leave, nearest first. Not offered: 5 with no hours recorded, 1 with hours this page cannot read safely, 1 closed by then.
+desktop | All 2 errands fit |  | Leave your start at 15:00, back home by 15:40. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 15:08 | Boots (8 min away) | Boots (8 min away). Leave 15:18. | 15:26 | Boots (4 min away) | Boots (4 min away). Leave 15:36. | Save this plan
+desktop | 16:40 | 2 of 3 errands fit |  | Leave your start at 16:40, back home by 17:20. Walking. |  | Going down your list in order also gets 2 of 3 done, and this order gets you home soonest. |  | Boots (11 min away) | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 16:48 | Boots (8 min away) | Boots (8 min away). Leave 16:58. | 17:06 | Boots (4 min away) | Boots (4 min away). Leave 17:16. | Left out, and why | Boots (11 min away): even going there first you finish 17:01, after it closes at 17:00 | Save this plan
+desktop | sideways overflow: 0
+phone | 3 open after you leave, nearest first. Not offered: 5 with no hours recorded, 1 with hours this page cannot read safely, 1 closed by then.
+phone | All 2 errands fit |  | Leave your start at 15:00, back home by 15:40. Walking. |  | Going down your list in order also gets 2 of 2 done, and this order gets you home soonest. |  | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 15:08 | Boots (8 min away) | Boots (8 min away). Leave 15:18. | 15:26 | Boots (4 min away) | Boots (4 min away). Leave 15:36. | Save this plan
+phone | 16:40 | 2 of 3 errands fit |  | Leave your start at 16:40, back home by 17:20. Walking. |  | Going down your list in order also gets 2 of 3 done, and this order gets you home soonest. |  | Boots (11 min away) | Boots (4 min away) | Boots (8 min away) | 06 | 09 | 12 | 15 | 18 | 21 | 16:48 | Boots (8 min away) | Boots (8 min away). Leave 16:58. | 17:06 | Boots (4 min away) | Boots (4 min away). Leave 17:16. | Left out, and why | Boots (11 min away): even going there first you finish 17:01, after it closes at 17:00 | Save this plan
+phone | sideways overflow: 0
+
+== Live run, no mocks (2026-12-16 00:25 UTC, headless Chromium on docs/, pharmacies, start 51.5246,-0.1340, Wednesday, leave 10:00)
+overpass-api.de/api/interpreter  -> no answer within 8 s (aborted)
+nominatim.openstreetmap.org/search -> HTTP 200
+Page: "8 open after you leave, nearest first. Not offered: 15 with no hours recorded, 1 with hours this page cannot read safely, 0 closed by then."
+Offered first: Boots 07:30-20:00 (4 min), Grafton Pharmacy 08:00-19:00 (4 min), Boots 08:00-19:30 (8 min), Boots 08:30-18:30 (11 min), Shiv Pharmacy 09:00-18:00 (13 min), Boots 08:00-21:00 (14 min)
+
+== Dropped-stop reasons, ties told apart (2026-12-16)
+✔ weekday ranges, Saturday, Sunday off (1.615605ms)
+✔ split day, later rule overrides, 24/7, wrapped days (0.206235ms)
+✔ refuses what it does not understand (0.141409ms)
+✔ real London pharmacies, Saturday 15:00 (0.30826ms)
+✔ split day picks the window still ahead (0.135828ms)
+✔ search falls back, then fails with a readable message (0.78073ms)
+✔ a public holiday is planned only from an explicit PH rule (0.217399ms)
+✔ when Overpass is busy, Nominatim answers with the same hours (0.492995ms)
+✔ a stop dropped on a tie says so, and does not claim it costs other errands (1.264023ms)
+✔ a stop that fits alone but in no best plan says it would cost errands (0.243402ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.266681
+
+== Claim your shop, end to end (2026-12-16): python3 tools/claim_check.py
+1. downloaded Grafton Pharmacy's site: 41 files, zip verifies
+2. hub added the shop from a different origin: Added and ticked. Press Plan my run.
+3. read through the action bridge: Visit the pharmacy | Grafton Pharmacy (added by you) · open 09:00-14:00 · pickup by 14:00
+4. Saturday closing changed to 12:30 in that one file; hub on the next plan reads: Visit the pharmacy | Grafton Pharmacy (added by you) · open 09:00-12:30 · pickup by 12:30
+
+== Claim your shop, day-aware, draft label (2026-12-16)
+1. downloaded Grafton Pharmacy's site: 41 files, zip verifies
+2. hub added the shop from a different origin: Added and ticked. Press Plan my run.
+3. read through the action bridge: Visit the pharmacy | Grafton Pharmacy (added by you) · open 09:00-14:00 · pickup by 14:00 · draft from OpenStreetMap, not confirmed by the shop
+4. Saturday closing changed to 12:30 in that one file; hub on the next plan reads: Visit the pharmacy | Grafton Pharmacy (added by you) · open 09:00-12:30 · pickup by 12:30 · draft from OpenStreetMap, not confirmed by the shop
+5. same Saturday clock, planning for Wednesday: Visit the pharmacy | Grafton Pharmacy (added by you) · open 08:00-19:00 · pickup by 19:00 · draft from OpenStreetMap, not confirmed by the shop

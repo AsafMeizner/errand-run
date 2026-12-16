@@ -26,12 +26,14 @@ export function plan(start,stops,t0,{home=true}={}){
   const begin=Math.max(arrive,s.open);const depart=begin+s.service;t=depart;pos=s;
   return{id:s.id,arrive,wait:begin-arrive,begin,depart};});
  const done=new Set(idx);
+ const fitsSomePlan=i=>{for(let k=1;k<N;k++){if(!(k>>i&1))continue;let c=0;for(let x=k;x;x&=x-1)c++;if(c!==bc)continue;for(let q=0;q<n;q++)if(fin[k*n+q]<INF)return true;}return false;};
  const dropped=stops.map((s,i)=>i).filter(i=>!done.has(i)).map(i=>{const s=stops[i];
   const direct=t0+travel(start,s);const earliest=Math.max(direct,s.open)+s.service;
   let reason;
   if(s.service>lim(s)-s.open&&lim(s)-s.open<s.service)reason=`window ${fmt(s.open)}-${fmt(lim(s))} is shorter than the ${s.service} min service`;
   else if(earliest>lim(s))reason=`even going there first you finish ${fmt(earliest)}, after it ${s.deadline!=null&&s.deadline<s.close?'cuts off':'closes'} at ${fmt(lim(s))}`;
-  else reason=`feasible alone (done ${fmt(earliest)} by ${fmt(lim(s))}) but not together with the other stops in the plan; it costs more stops than it saves`;
+  else if(fitsSomePlan(i))reason=`another choice of ${bc} errands includes it; this plan was picked because it gets you home sooner`;
+  else reason=`feasible alone (done ${fmt(earliest)} by ${fmt(lim(s))}), but every plan that includes it gets fewer errands done`;
   return{id:s.id,reason};});
  const homeAt=timeline.length?t+travel(pos,start):t0;
  return{order:timeline.map(x=>x.id),timeline,finish:bf<INF?bf:t0,home:homeAt,complete:dropped.length===0,dropped};

@@ -1,4 +1,5 @@
-import { search, usable } from "./osm.mjs";
+import { search, usable, hoursFor } from "./osm.mjs";
+import { bundle } from "./claim.mjs";
 // Errand Run hub page: reads each shop through its action bridge (the spec's own transport),
 // runs the exact planner on the structured results and renders the route. No model in this path.
 import { ActionBridgeClient } from "./runtime/action-transport.js";
@@ -97,6 +98,16 @@ class Page {
     if (!ids.length) return { ok: false, field: "stops", reason: "Choose at least one errand." };
     if (ids.length > 10) return { ok: false, field: "stops", reason: "At most 10 errands." };
     await this.refresh(ids);
+    // A shop that shares its opening_hours string is read for the chosen day and departure time, not for "now".
+    const day = typeof document !== "undefined" && document.querySelector("#osm-day") ? +document.querySelector("#osm-day").value : (new Date().getDay() + 6) % 7;
+    for (const id of ids) {
+      const s = this.shops.get(id);
+      if (!s || typeof s.openingHours !== "string") continue;
+      const spans = hoursFor(s.openingHours, day);
+      if (spans === null) return { ok: false, field: "stops", reason: `${s.name} has no hours for that day that can be read with certainty. Untick it, or check with the shop.` };
+      const [open, close] = spans.find(([, c]) => c > t0) || spans[spans.length - 1] || [0, 0], end = Math.min(close, 1439);
+      this.shops.set(id, { ...s, openMinute: open, closeMinute: end, pickupDeadlineMinute: end, hours: spans.length ? fmt(open) + "-" + fmt(end) : "closed that day", pickupDeadline: fmt(end) });
+    }
     const stops = [];
     for (const id of ids) {
       const s = this.shops.get(id);
@@ -136,7 +147,7 @@ class Page {
       starts: STARTS.map(s => ({ id: s.id, name: s.name })),
       peers: PEERS.map(p => {
         const s = this.shops.get(p.id);
-        return s ? { id: p.id, name: s.name, errand: s.errand, hours: s.hours, pickupDeadline: s.pickupDeadline, minutesAtCounter: s.serviceMinutes } : { id: p.id, name: p.name, unavailable: this.errors.get(p.id) || "not loaded" };
+        return s ? { id: p.id, name: s.name, errand: s.errand, hours: s.hours, pickupDeadline: s.pickupDeadline, minutesAtCounter: s.serviceMinutes, ...(s.confirmedByOwner === false ? { warning: "Unconfirmed draft made from OpenStreetMap; nobody at the shop has confirmed these hours." } : {}) } : { id: p.id, name: p.name, unavailable: this.errors.get(p.id) || "not loaded" };
       }),
       version: this.version,
       currentPlan: this.result ? this.result.timeline.map(t => ({ stop: t.id, arrive: fmt(t.arrive), leave: fmt(t.depart) })) : null,
@@ -162,7 +173,7 @@ class Page {
       return this.el("label", { class: "errand" + (s ? "" : " off"), for: "e-" + p.id }, input,
         this.el("span", { class: "errand-body" },
           this.el("strong", {}, s ? s.errand : p.name),
-          this.el("span", { class: "meta" }, s ? `${s.name.replace(" (demo peer)", "")}${p.id.startsWith("added-") ? " (added by you)" : ""} · open ${s.hours} · pickup by ${s.pickupDeadline}` : (err ? "Could not reach this site: " + err : "Reading hours from the site…"))));
+          this.el("span", { class: "meta" }, s ? `${s.name.replace(" (demo peer)", "")}${p.id.startsWith("added-") ? " (added by you)" : ""} · open ${s.hours} · pickup by ${s.pickupDeadline}${s.confirmedByOwner === false ? " · draft from OpenStreetMap, not confirmed by the shop" : ""}` : (err ? "Could not reach this site: " + err : "Reading hours from the site…"))));
     }));
     this.syncButton();
     document.querySelector("#plan").replaceChildren(...this.renderPlan());
@@ -291,7 +302,22 @@ function wireOsm() {
       };
       return el("li", {}, el("span", {}, el("strong", {}, pl.name),
         el("span", { class: "meta" }, `${fmt(pl.open)}-${fmt(pl.close)} · ${Math.round(travel(from, pl))} min walk · `),
-        el("a", { href: pl.url, target: "_blank", rel: "noopener" }, "source")), b);
+        el("a", { href: pl.url, target: "_blank", rel: "noopener" }, "source"), claimButton(pl, status)), b);
     }));
   };
+}
+
+function claimButton(place, status) {
+  const b = App.page.el("button", { type: "button", class: "linkish claim" }, "Is this your shop? Get its agentic site");
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const kind = document.querySelector("#osm-kind"), data = await bundle(place, "Visit the " + kind.selectedOptions[0].text.toLowerCase());
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([data], { type: "application/zip" })), download: "my-shop-agentic-site.zip" });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      status.textContent = "Downloaded. Check the hours in one file, upload the folder to any web host, then add its address above. Steps are in READ-ME-FIRST.txt.";
+    } catch (e) { status.textContent = "Could not build the site: " + e.message; }
+    b.disabled = false;
+  };
+  return b;
 }
