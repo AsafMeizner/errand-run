@@ -16,7 +16,7 @@ test('pickup deadline earlier than closing is respected and named',()=>{const p=
  assert.equal(p.complete,false);assert.match(p.dropped[0].reason,/cuts off/);});
 test('waiting reported',()=>{const p=plan(S,[mk('a',0.001,0,600,900,10)],540);assert.ok(p.timeline[0].wait>40);assert.equal(p.timeline[0].begin,600);});
 test('conflict reason when feasible alone',()=>{const p=plan(S,[mk('a',0.003,0,540,560,10),mk('b',-0.003,0,540,560,10)],540);
- assert.equal(p.order.length,1);assert.match(p.dropped[0].reason,/not together/);});
+ assert.equal(p.order.length,1);assert.match(p.dropped[0].reason,/another choice of 1 errands includes it/);});
 test('empty and cap',()=>{assert.equal(plan(S,[],540).complete,true);assert.throws(()=>plan(S,Array(13).fill(mk('x',0,0)),540));});
 
 test('return leg included and baseline can lose stops the solver keeps',()=>{
