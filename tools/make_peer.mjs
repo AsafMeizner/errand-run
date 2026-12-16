@@ -2,6 +2,9 @@
 import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';
 const [cfgPath,out]=process.argv.slice(2);const c=JSON.parse(fs.readFileSync(cfgPath,'utf8'));
 const SK=process.env.SKILL_DIR||'/workspace/agentic-web-ref/agentic-web/skills/agentify-website';
+// Newer agentify-website tools (spec main from Dec 11, 2026) want each agent to list its website_* tools;
+// older ones add them from actions.agentTools and refuse them in an agent's list. Support both.
+const perAgentTools=fs.readFileSync(SK+'/scripts/build_network.mjs','utf8').includes('no agent lists website_');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(path.join(out,'bridge'),{recursive:true});
 fs.cpSync(SK+'/runtime',out+'/runtime',{recursive:true});
 const w=(f,s)=>fs.writeFileSync(path.join(out,f),s);
@@ -45,7 +48,7 @@ You are the assistant on the {site_name} website, a demo peer with synthetic hou
 How to work:
 - For hours, pickup deadline, items or location call website_get_shop_state and report its values.
 {cruse_rules}
-""","tools":[]}
+""","tools":${perAgentTools?'["website_get_shop_state"]':'[]'}}
 ]}
 `;
 w(c.network+'.hocon',head+tools);

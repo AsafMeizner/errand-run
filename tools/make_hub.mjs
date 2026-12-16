@@ -3,6 +3,9 @@ import fs from 'node:fs';import path from 'node:path';import {execFileSync} from
 const [hostsPath,out]=process.argv.slice(2);
 const H=JSON.parse(fs.readFileSync(hostsPath,'utf8'));
 const ROOT=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');const SK=process.env.SKILL_DIR||'/workspace/agentic-web-ref/agentic-web/skills/agentify-website';
+// Newer agentify-website tools (spec main from Dec 11, 2026) want each agent to list its website_* tools;
+// older ones add them from actions.agentTools and refuse them in an agent's list. Support both.
+const perAgentTools=fs.readFileSync(SK+'/scripts/build_network.mjs','utf8').includes('no agent lists website_');
 const ids=Object.keys(H.peers);
 const cfg=Object.fromEntries(ids.map(i=>[i,JSON.parse(fs.readFileSync(`${ROOT}/peers/${i}.json`,'utf8'))]));
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
@@ -59,7 +62,7 @@ ${ids.map(i=>`- For a question only ${cfg[i].name.replace(' (demo peer)','')} ca
 - Never invent a shop's answer.
 {partner_rules}
 {cruse_rules}
-""","tools":[${peerUrls.map(u=>`"${u}"`).join(',')}]}
+""","tools":[${perAgentTools?'"website_get_errand_state","website_plan_route","website_save_plan",':''}${peerUrls.map(u=>`"${u}"`).join(',')}]}
 ]}
 `;
 w('errand_run.hocon',head.replace(/,\s*\n(\s*)\},\s*\n\s*"commondefs"/,'\n$1},\n    "commondefs"')+tools);
